@@ -1,0 +1,13 @@
+name = "wedding-guests"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+[vars]
+# Comma-separated list of sites allowed to call the API.
+ALLOWED_ORIGINS = "https://www.camillemoore.org,https://camillemoore.org,http://localhost:8765"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "wedding-guests"
+# Paste the id printed by `npx wrangler d1 create wedding-guests` here:
+database_id = "REPLACE_ME"

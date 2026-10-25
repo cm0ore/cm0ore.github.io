@@ -1,41 +1,150 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wedding</title>
-    <style>
-        body {
-            margin: 0;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-family: Georgia, serif;
-            background: #faf7f2;
-            color: #333;
-            text-align: center;
-        }
-
-        h1 {
-            font-size: 3rem;
-            font-weight: normal;
-            margin: 0 0 0.5rem;
-        }
-
-        p {
-            font-size: 1.2rem;
-            color: #777;
-            margin: 0;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stewart & Camille · September 2027</title>
+  <meta name="description" content="Stewart & Camille are getting married! September 24–26, 2027 at the Muir Woods Park Clubhouse.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💕</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,700&family=Nunito:wght@600;700;800&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
-    <h1>Wedding</h1>
-    <p>Under construction</p>
-</body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-logo" href="index.html">S <span class="heart">♥</span> C</a>
+      <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="travel.html">Travel</a></li>
+        <li><a href="things-to-do.html">Things to Do</a></li>
+        <li class="nav-rsvp"><a href="rsvp.html">RSVP</a></li>
+      </ul>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <span class="hero-deco" style="left:7%;top:28%">🌲</span>
+      <span class="hero-deco" style="right:8%;top:20%;animation-delay:-2s">🍄</span>
+      <span class="hero-deco" style="left:14%;bottom:12%;animation-delay:-4s">🌸</span>
+      <span class="hero-deco" style="right:15%;bottom:16%;animation-delay:-1s">🐌</span>
+      <div class="wrap">
+        <p class="hero-kicker">~ you're invited to a weekend in the redwoods ~</p>
+        <h1>Stewart <span class="amp">&amp;</span> Camille</h1>
+        <p class="hero-date">Friday – Sunday · September 24–26, 2027</p>
+        <p class="hero-place">Muir Woods Park Clubhouse · Mill Valley, California</p>
+        <div class="countdown" data-countdown aria-live="off"></div>
+        <div class="hero-cta">
+          <a class="btn btn-big" href="rsvp.html">RSVP &amp; make your character</a>
+          <a class="btn btn-ghost" href="#weekend">See the weekend</a>
+        </div>
+      </div>
+    </section>
 
+    <section class="sim-section">
+      <div class="wrap">
+        <div class="sim-frame">
+          <div id="sim"></div>
+        </div>
+        <p class="sim-hint">Peek into the clubhouse! Use <kbd>◀</kbd> <kbd>▶</kbd> (or swipe) to change rooms. Click a guest to see what they're saying.
+          Everyone who <a href="rsvp.html">RSVPs</a> shows up here.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap story">
+        <figure class="polaroid">
+          <div class="ph" aria-hidden="true">📸</div>
+          <figcaption>photo coming soon!</figcaption>
+        </figure>
+        <div>
+          <span class="tag">Our story</span>
+          <h2>How it all started</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.</p>
+          <p class="pixel">— S &amp; C</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="weekend">
+      <div class="wrap">
+        <h2 class="center">The weekend</h2>
+        <p class="center muted">Details are still cooking. Here's the rough shape of things.</p>
+        <div class="schedule">
+          <article class="card day card-tilt">
+            <h3>Friday</h3>
+            <p class="when">Sept 24, 2027</p>
+            <div class="event"><time>5:00 pm</time><div><b>Welcome drinks</b><span>Lorem ipsum dolor sit amet. Location TBA.</span></div></div>
+            <div class="event"><time>7:00 pm</time><div><b>Pizza &amp; hangs</b><span>Consectetur adipiscing elit. Casual dress.</span></div></div>
+          </article>
+          <article class="card day card-tilt">
+            <h3>Saturday</h3>
+            <p class="when">Sept 25, 2027 · The big day</p>
+            <div class="event"><time>3:30 pm</time><div><b>Guests arrive</b><span>Find a brown chair on the ceremony lawn.</span></div></div>
+            <div class="event"><time>4:00 pm</time><div><b>Ceremony</b><span>Under the flower arch, with Mt. Tam and the Bay as witnesses.</span></div></div>
+            <div class="event"><time>4:45 pm</time><div><b>Cocktail hour</b><span>Lorem ipsum on the patio. Lawn games!</span></div></div>
+            <div class="event"><time>6:00 pm</time><div><b>Dinner &amp; dancing</b><span>In the hall, by the fireplace. Sed do eiusmod tempor.</span></div></div>
+            <div class="event"><time>10:00 pm</time><div><b>Send-off</b><span>Bubbles, sparklers, tears of joy.</span></div></div>
+          </article>
+          <article class="card day card-tilt">
+            <h3>Sunday</h3>
+            <p class="when">Sept 26, 2027</p>
+            <div class="event"><time>10:00 am</time><div><b>Farewell brunch</b><span>Lorem ipsum dolor. Location TBA.</span></div></div>
+            <div class="event"><time>After</time><div><b>Go see the redwoods</b><span>Check out <a href="things-to-do.html">things to do</a> nearby.</span></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2 class="center">The venue</h2>
+        <p class="narrow center">The Muir Woods Park Clubhouse is a 1950 brown-shingle clubhouse perched on a two-acre bluff above Mill Valley,
+          about ten miles north of San Francisco, with views of Mt. Tamalpais and the Bay. There's a ceremony lawn, a big hall with a fireplace,
+          and a kitchen that's about to see a lot of tacos.
+          <a href="https://www.mounttam.org/clubhouse-rental" target="_blank" rel="noopener">More about the clubhouse ↗</a></p>
+        <div class="facts">
+          <div class="fact"><b>1950</b><span>year it was built</span></div>
+          <div class="fact"><b>2 acres</b><span>bluff-top grounds</span></div>
+          <div class="fact"><b>~10 mi</b><span>north of San Francisco</span></div>
+          <div class="fact"><b>75</b><span>brown chairs (we checked)</span></div>
+          <div class="fact"><b>~40</b><span>parking spots, so carpool!</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <div class="narrow">
+        <h2 class="center">Questions</h2>
+        <details><summary>When should I RSVP by?</summary><div><p>Lorem ipsum: please RSVP by <b>[date TBA]</b>. Fill out the form on the <a href="rsvp.html">RSVP page</a> and then make your little character.</p></div></details>
+        <details><summary>What's this character thing?</summary><div><p>Everyone who RSVPs gets to make a tiny pixel version of themselves. They'll wander around the clubhouse on this page, drink beer, nap in chairs and say whatever you tell them to say. You can come back and edit yours with your email any time.</p></div></details>
+        <details><summary>What should I wear?</summary><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Dress code TBA. The lawn is grass, so maybe skip the stilettos (your character can wear whatever it wants).</p></div></details>
+        <details><summary>Can I bring a plus-one?</summary><div><p>If your invitation includes a plus-one, yes! They can make their own character too: just click "Add my plus-one" in the creator.</p></div></details>
+        <details><summary>Are kids welcome?</summary><div><p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p></div></details>
+        <details><summary>Is there parking?</summary><div><p>There are about 40 spots at the clubhouse, so please carpool or rideshare if you can. More on the <a href="travel.html">travel page</a>.</p></div></details>
+        <details><summary>Do you have a registry?</summary><div><p>Lorem ipsum dolor sit amet. Your presence is the present. Registry link TBA.</p></div></details>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <p class="pixel">S ♥ C</p>
+    <p>September 24–26, 2027 · Muir Woods Park Clubhouse · Mill Valley, CA</p>
+    <p><a href="rsvp.html">RSVP & make your character</a></p>
+  </footer>
+  <script src="js/sprite/core.js"></script>
+  <script src="js/sprite/face.js"></script>
+  <script src="js/sprite/hair.js"></script>
+  <script src="js/sprite/outfits.js"></script>
+  <script src="js/sprite/wear.js"></script>
+  <script src="js/sprite/pets.js"></script>
+  <script src="js/sprite/render.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/sim.js"></script>
+  <script src="js/site.js"></script>
+</body>
 </html>

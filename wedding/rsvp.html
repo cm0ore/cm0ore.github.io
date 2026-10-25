@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RSVP · Stewart & Camille</title>
+  <meta name="description" content="Stewart & Camille are getting married! September 24–26, 2027 at the Muir Woods Park Clubhouse.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💕</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,700&family=Nunito:wght@600;700;800&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-logo" href="index.html">S <span class="heart">♥</span> C</a>
+      <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="travel.html">Travel</a></li>
+        <li><a href="things-to-do.html">Things to Do</a></li>
+        <li class="nav-rsvp"><a href="rsvp.html" aria-current="page">RSVP</a></li>
+      </ul>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <h1>RSVP</h1>
+        <p>Two quick steps: answer our questions, then make a tiny pixel you to join the party in the clubhouse.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="narrow">
+        <ol class="steps">
+          <li><div><h3>Fill out the RSVP form</h3><p>Let us know if you're coming, what you'd like to eat and all the other details. Please RSVP by <b>[date TBA]</b>.</p></div></li>
+          <li><div><h3>Make your character</h3><p>Dress them up, give them something to say, and they'll wander around the clubhouse on the home page. Bringing a plus-one? They get one too.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="form">
+      <div class="narrow">
+        <h2>Step 1 · The form</h2>
+        <div class="form-frame" id="form-frame"></div>
+      </div>
+    </section>
+
+    <section id="character">
+      <div class="wrap">
+        <h2>Step 2 · Make your character</h2>
+        <p class="muted">Already made one? Type your email and hit <b>Load my character</b> to change it.</p>
+        <div class="cc" id="creator"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <p class="pixel">S ♥ C</p>
+    <p>September 24–26, 2027 · Muir Woods Park Clubhouse · Mill Valley, CA</p>
+    <p><a href="rsvp.html">RSVP & make your character</a></p>
+  </footer>
+  <script src="js/sprite/core.js"></script>
+  <script src="js/sprite/face.js"></script>
+  <script src="js/sprite/hair.js"></script>
+  <script src="js/sprite/outfits.js"></script>
+  <script src="js/sprite/wear.js"></script>
+  <script src="js/sprite/pets.js"></script>
+  <script src="js/sprite/render.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+    (function () {
+      var cfg = window.WEDDING || {}, box = document.getElementById('form-frame');
+      if (!cfg.FORM_EMBED_URL) {
+        box.innerHTML = '<div class="form-placeholder"><h3>The RSVP form is coming soon!</h3><p>(For the couple: paste your Google Form embed link into <code>FORM_EMBED_URL</code> in <code>js/config.js</code>. See SETUP.md.)</p></div>';
+        return;
+      }
+      var f = document.createElement('iframe'), loads = 0;
+      f.src = cfg.FORM_EMBED_URL;
+      f.height = cfg.FORM_HEIGHT || 2400;
+      f.title = 'RSVP form';
+      f.loading = 'lazy';
+      var done = document.createElement('div');
+      done.className = 'form-done';
+      done.innerHTML = 'Got it, thank you! 💕 Now scroll down and <a href="#character">make your character</a>.';
+      // Google Forms reloads the iframe on submit; the second load means it was sent
+      f.addEventListener('load', function () {
+        if (++loads < 2) return;
+        done.classList.add('on');
+        box.scrollIntoView({ behavior: 'smooth' });
+        if (window.confetti) window.confetti();
+      });
+      box.append(f, done);
+    })();
+  </script>
+  <script src="js/creator.js"></script>
+</body>
+</html>
