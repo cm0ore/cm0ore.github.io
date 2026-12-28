@@ -10,4 +10,4 @@ ALLOWED_ORIGINS = "https://www.camillemoore.org,https://camillemoore.org,http://
 binding = "DB"
 database_name = "wedding-guests"
 # Paste the id printed by `npx wrangler d1 create wedding-guests` here:
-database_id = "REPLACE_ME"
+database_id = "03846c16-2ffd-469d-8a0d-4aeffb671203"

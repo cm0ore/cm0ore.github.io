@@ -2,10 +2,10 @@
 window.WEDDING = {
   // Your Cloudflare Worker URL, e.g. 'https://wedding-guests.yourname.workers.dev'.
   // Leave empty to run in demo mode: characters are only saved in this browser.
-  API_BASE: '',
+  API_BASE: 'https://wedding-guests.stewbertgrant.workers.dev',
 
   // The Google Form "Embed HTML" src, e.g. 'https://docs.google.com/forms/d/e/1FAIpQL.../viewform?embedded=true'
-  FORM_EMBED_URL: '',
+  FORM_EMBED_URL: 'https://docs.google.com/forms/d/e/1FAIpQLSfj9a1YSG5GiR94IflXB9Ug7XzW_ckiON-LLZhXySOx9eP2ZQ/viewform?embedded=true',
   // Height of the embedded form in px. Google suggests one; bump it if the form scrolls inside its frame.
   FORM_HEIGHT: 2400,
 
