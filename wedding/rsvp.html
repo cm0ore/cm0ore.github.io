@@ -36,8 +36,8 @@
     <section>
       <div class="narrow">
         <ol class="steps">
-          <li><div><h3>Fill out the RSVP form</h3><p>Let us know if you're coming, what you'd like to eat and all the other details. Please RSVP by <b>[date TBA]</b>.</p></div></li>
-          <li><div><h3>Make your character</h3><p>Dress them up, give them something to say, and they'll wander around the clubhouse on the home page. Bringing a plus-one? They get one too.</p></div></li>
+          <li><div><h3>Fill out the RSVP form</h3><p>Let us know if you're coming, what you'd like to eat and all the other details. Please RSVP as soon as possible, by <b>March 1</b> at the latest.</p></div></li>
+          <li><div><h3>Make your character</h3><p>Dress them up, give them something to say, and they'll wander around the clubhouse on the home page.</p></div></li>
         </ol>
       </div>
     </section>
@@ -75,6 +75,94 @@
   <script>
     (function () {
       var cfg = window.WEDDING || {}, box = document.getElementById('form-frame');
+      var done = document.createElement('div');
+      done.className = 'form-done';
+      done.innerHTML = 'Got it, thank you! 💕 Now scroll down and <a href="#character">make your character</a>.';
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text) e.textContent = text;
+        return e;
+      }
+
+      // Our own form, sent to the Google Form behind the scenes
+      if (cfg.FORM_ACTION && cfg.FORM_FIELDS && cfg.FORM_FIELDS.length) {
+        var form = el('form', 'rf'), rows = [];
+        cfg.FORM_FIELDS.forEach(function (q) {
+          var name = 'entry.' + q.id, row, choice = q.type === 'checks' || q.type === 'radio';
+          if (choice) {
+            row = el('fieldset', 'rf-row');
+            row.append(el('legend', '', q.label));
+            if (q.hint) row.append(el('small', '', q.hint));
+            var opts = el('div', 'rf-opts' + (q.options.length < 5 && q.type === 'radio' ? ' is-inline' : ''));
+            q.options.forEach(function (o) {
+              var lab = el('label', 'rf-opt'), inp = el('input');
+              inp.type = q.type === 'checks' ? 'checkbox' : 'radio';
+              inp.name = name; inp.value = o;
+              if (q.required && q.type === 'radio') inp.required = true;
+              // optional radios can be un-picked by clicking them again
+              if (q.type === 'radio' && !q.required) {
+                inp.addEventListener('click', function () {
+                  if (inp.dataset.was === '1') { inp.checked = false; form.dispatchEvent(new Event('change')); }
+                  opts.querySelectorAll('input').forEach(function (i) { i.dataset.was = i.checked ? '1' : ''; });
+                });
+              }
+              lab.append(inp, el('span', '', o.replace(/\s+/g, ' ')));
+              opts.append(lab);
+            });
+            row.append(opts);
+          } else {
+            row = el('label', 'rf-row');
+            row.append(el('span', 'rf-label', q.label));
+            var inp = el('input');
+            inp.type = q.type || 'text'; inp.name = name;
+            if (q.required) inp.required = true;
+            if (q.autocomplete) inp.autocomplete = q.autocomplete;
+            row.append(inp);
+          }
+          if (q.required) row.classList.add('is-req');
+          rows.push({ q: q, row: row });
+          form.append(row);
+        });
+        var bar = el('div', 'rf-bar'), btn = el('button', 'btn btn-big', 'Send RSVP'), msg = el('p', 'cc-msg');
+        btn.type = 'submit';
+        bar.append(btn, msg);
+        form.append(bar);
+
+        function sync() {
+          var data = new FormData(form);
+          rows.forEach(function (r) {
+            if (!r.q.showIf) return;
+            var show = data.getAll('entry.' + r.q.showIf[0]).indexOf(r.q.showIf[1]) >= 0;
+            r.row.hidden = !show;
+            r.row.querySelectorAll('input').forEach(function (i) { i.disabled = !show; });
+          });
+        }
+        form.addEventListener('change', sync);
+        sync();
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var body = new URLSearchParams(new FormData(form));
+          btn.disabled = true; msg.className = 'cc-msg'; msg.textContent = 'Sending…';
+          // Google gives no readable reply across sites; a finished request means it arrived
+          fetch(cfg.FORM_ACTION, { method: 'POST', mode: 'no-cors', body: body }).then(function () {
+            var email = body.get('entry.' + (cfg.FORM_FIELDS.filter(function (q) { return q.type === 'email'; })[0] || {}).id);
+            var mine = document.querySelector('.cc-email input');
+            if (email && mine && !mine.value) mine.value = email;
+            done.classList.add('on');
+            box.replaceChildren(done);
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (window.confetti) window.confetti();
+          }).catch(function () {
+            btn.disabled = false; msg.className = 'cc-msg err';
+            msg.textContent = "That didn't send. Check your connection and try again.";
+          });
+        });
+        box.append(form);
+        return;
+      }
+
       if (!cfg.FORM_EMBED_URL) {
         box.innerHTML = '<div class="form-placeholder"><h3>The RSVP form is coming soon!</h3><p>(For the couple: paste your Google Form embed link into <code>FORM_EMBED_URL</code> in <code>js/config.js</code>. See SETUP.md.)</p></div>';
         return;
@@ -84,9 +172,6 @@
       f.height = cfg.FORM_HEIGHT || 2400;
       f.title = 'RSVP form';
       f.loading = 'lazy';
-      var done = document.createElement('div');
-      done.className = 'form-done';
-      done.innerHTML = 'Got it, thank you! 💕 Now scroll down and <a href="#character">make your character</a>.';
       // Google Forms reloads the iframe on submit; the second load means it was sent
       f.addEventListener('load', function () {
         if (++loads < 2) return;

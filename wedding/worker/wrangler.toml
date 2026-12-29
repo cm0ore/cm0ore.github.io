@@ -4,7 +4,8 @@ compatibility_date = "2026-10-01"
 
 [vars]
 # Comma-separated list of sites allowed to call the API.
-ALLOWED_ORIGINS = "https://www.camillemoore.org,https://camillemoore.org,http://localhost:8765"
+# The http:// entries are needed while GitHub Pages serves the site without HTTPS; remove them once "Enforce HTTPS" is on.
+ALLOWED_ORIGINS = "https://www.camillemoore.org,https://camillemoore.org,http://www.camillemoore.org,http://camillemoore.org,http://localhost:8765"
 
 [[d1_databases]]
 binding = "DB"

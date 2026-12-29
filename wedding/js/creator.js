@@ -1,12 +1,12 @@
 /* The RSVP character creator. Builds its own UI inside #creator.
- * Up to two characters per email (guest + plus-one); each has a look, a name and 1-8 bubble lines. */
+ * One character per email (raise MAX_CHARS to 2 to allow a second); each has a look, a name and 1-8 bubble lines. */
 (function (root) {
   'use strict';
   const S = root.S, API = root.WeddingAPI;
   const el = document.getElementById('creator');
   if (!el || !S) return;
 
-  const MAX_LINES = 8, MAX_LEN = 140, MAX_CHARS = 2;
+  const MAX_LINES = 8, MAX_LEN = 140, MAX_CHARS = 1;
   const GROUPS = ['Body', 'Face', 'Hair', 'Clothes', 'Extras'];
   const POSES = {
     Stand: (t) => ({}),
@@ -231,14 +231,14 @@
       b.type = 'button';
       b.className = 'cc-tab' + (i === cur ? ' on' : '');
       const face = thumb(c.look, { crop: 'head' });
-      b.append(face, document.createTextNode(c.name || (i ? 'Plus-one' : 'You')));
+      b.append(face, document.createTextNode(c.name || (i ? 'Second character' : 'You')));
       b.addEventListener('click', () => { readWords(); cur = i; renderAll(); });
       tabBox.appendChild(b);
       if (i > 0) {
         const x = document.createElement('button');
         x.type = 'button';
         x.className = 'cc-tab-x';
-        x.title = 'Remove plus-one';
+        x.title = 'Remove this character';
         x.textContent = '×';
         x.addEventListener('click', (e) => { e.stopPropagation(); party.chars.splice(i, 1); cur = 0; dirty = true; renderAll(); });
         b.appendChild(x);
@@ -248,7 +248,7 @@
       const add = document.createElement('button');
       add.type = 'button';
       add.className = 'cc-tab cc-tab-add';
-      add.textContent = '+ Add my plus-one';
+      add.textContent = '+ Add another character';
       add.addEventListener('click', () => {
         readWords();
         const used = party.chars.map((c) => c.slot);
@@ -339,7 +339,7 @@
         renderAll();
         if (!c.lines.length) c.lines = [''];
         renderWords();
-        say(`${i ? 'Your plus-one needs' : 'You need'} a name and at least one line to say.`, 'err');
+        say(`${i ? 'Your second character needs' : 'You need'} a name and at least one line to say.`, 'err');
         (c.name ? linesBox.querySelector('input') : nameIn).focus();
         return;
       }

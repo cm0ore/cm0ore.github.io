@@ -213,6 +213,24 @@ section { padding: 34px 0; }
 .form-placeholder code { background: #fff; border: 2px solid var(--ink); border-radius: 6px; padding: 1px 6px; }
 .form-done { display: none; text-align: center; padding: 18px; background: var(--sage-lt); border-top: 3px solid var(--ink); font-weight: 800; }
 .form-done.on { display: block; }
+.form-done:only-child { border-top: 0; padding: 36px 24px; font-size: 1.1rem; }
+.rf { display: grid; gap: 20px; padding: 26px 28px 28px; background: var(--paper); }
+.rf-row { display: block; border: 0; margin: 0; padding: 0; min-width: 0; }
+.rf-row[hidden] { display: none; }
+.rf-label, .rf-row legend { display: block; font-weight: 800; margin-bottom: 6px; padding: 0; }
+.rf-row.is-req > .rf-label::after, .rf-row.is-req > legend::after { content: ' *'; color: var(--redwood); }
+.rf-row small { display: block; font-weight: 600; color: var(--muted); margin: -4px 0 8px; }
+.rf input[type=text], .rf input[type=email], .rf input[type=tel] { font: 600 1rem var(--sans); width: 100%; padding: 10px 14px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); }
+.rf input:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
+.rf-opts { display: grid; gap: 8px; }
+.rf-opts.is-inline { display: flex; flex-wrap: wrap; }
+.rf-opt { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border: 2px solid rgba(43, 32, 48, 0.25); border-radius: 12px; background: #fff; font-weight: 700; cursor: pointer; }
+.rf-opt:hover { border-color: var(--ink); }
+.rf-opt:has(input:checked) { border-color: var(--ink); background: var(--blush-lt); box-shadow: 0 3px 0 var(--ink); }
+.rf-opt input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--redwood); }
+.rf-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.rf-bar .cc-msg { flex: 1 1 200px; }
+@media (max-width: 560px) { .rf { padding: 20px 16px 22px; } }
 
 /* ---------- RSVP: character creator ---------- */
 .cc { background: var(--paper); border: 3px solid var(--ink); border-radius: 24px; box-shadow: 8px 8px 0 var(--ink); padding: 22px; }

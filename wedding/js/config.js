@@ -4,13 +4,33 @@ window.WEDDING = {
   // Leave empty to run in demo mode: characters are only saved in this browser.
   API_BASE: 'https://wedding-guests.stewbertgrant.workers.dev',
 
-  // The Google Form "Embed HTML" src, e.g. 'https://docs.google.com/forms/d/e/1FAIpQL.../viewform?embedded=true'
+  // The RSVP questions are drawn by the site itself and sent to the Google Form behind the scenes.
+  // FORM_ACTION is the form's link ending in /formResponse. Each question needs the form's entry id.
+  // If you change a question or an option in Google Forms, change it here too: option text must match exactly.
+  FORM_ACTION: 'https://docs.google.com/forms/d/e/1FAIpQLSfj9a1YSG5GiR94IflXB9Ug7XzW_ckiON-LLZhXySOx9eP2ZQ/formResponse',
+  FORM_FIELDS: [
+    { id: 1205324566, label: 'Full name', type: 'text', required: true, autocomplete: 'name' },
+    { id: 102741468, label: 'Email', type: 'email', required: true, autocomplete: 'email' },
+    { id: 1578181105, label: 'Phone number', type: 'tel', autocomplete: 'tel' },
+    { id: 1204815839, label: 'Which events will you attend?', hint: 'Check all that apply', type: 'checks', options: [
+      'Hike: Sept 24, Friday 9:00 am  - In Marin Headlands',
+      'Setup: Sept 24, Friday 1:00pm  - Muir Woods Community Park Association',
+      'Open Mic: Sept 24, Friday 5:00pm - Muir Woods Community Park Association',
+      'Ceremony & Reception : Sept 25, Saturday 4:15 - 11:00pm - Muir Woods Community Park Association',
+      'Cleanup Brunch: Sept 26, Sunday 9:00 - Muir Woods Community Park Association',
+    ] },
+    { id: 1919095417, label: 'Would you like to share a story, song, comedy act, juggling routine, etc. at the open mic on Friday?', type: 'radio', options: ['Yes', 'No'] },
+    { id: 1666924879, label: 'What would you do?', type: 'text', showIf: [1919095417, 'Yes'] },
+    { id: 1778943726, label: 'Dietary restrictions', type: 'radio', options: ['Vegetarian', 'Vegan', 'Kosher', 'Gluten-free'] },
+    { id: 2007246293, label: 'Food allergies', type: 'text' },
+  ],
+
+  // Fallback only: if FORM_FIELDS is removed, the Google Form is shown in a frame instead.
   FORM_EMBED_URL: 'https://docs.google.com/forms/d/e/1FAIpQLSfj9a1YSG5GiR94IflXB9Ug7XzW_ckiON-LLZhXySOx9eP2ZQ/viewform?embedded=true',
-  // Height of the embedded form in px. Google suggests one; bump it if the form scrolls inside its frame.
-  FORM_HEIGHT: 2400,
+  FORM_HEIGHT: 1700,
 
   // The ceremony day (used for the countdown).
-  DATE: '2027-09-25T16:00:00-07:00',
+  DATE: '2027-09-25T16:15:00-07:00',
 
   // The couple always appear in the simulation. Tweak these with the creator's "Copy look code"
   // button on the RSVP page and paste the result in as `look`.
